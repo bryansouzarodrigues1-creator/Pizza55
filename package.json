@@ -5,13 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "node scripts/photos.mjs && vite",
-    "build": "node scripts/photos.mjs && tsc --noEmit && vite build",
+    "build": "node scripts/photos.mjs && tsc --noEmit && vite build && node scripts/seo.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "lucide-react": "^0.468.0"
+    "lucide-react": "^0.468.0",
+    "@supabase/supabase-js": "2.78.0"
   },
   "devDependencies": {
     "@types/react": "^18.3.1",

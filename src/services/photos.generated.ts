@@ -1,1 +1,1 @@
-export const localPhotos:string[]=[];
+export const localPhotos:string[]=['queijo-puxando.webp'];

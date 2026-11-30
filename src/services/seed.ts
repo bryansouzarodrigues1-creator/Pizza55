@@ -1,11 +1,11 @@
 import type {Product,StoreSettings,DeliveryZone,CrustOption} from '../types/database';
 import {localPhotos} from './photos.generated';
 
-export const photo=(name:string)=>localPhotos.includes(name)?'/photos/'+name+'.jpg':'';
-export const gallery=localPhotos;
+export const photo=(name:string)=>{const found=localPhotos.find(f=>f.replace(/\.(jpg|webp|png)$/i,'')===name);return found?'/photos/'+found:''};
+export const gallery=[...new Set(localPhotos.map(f=>f.replace(/\.(jpg|webp|png)$/i,'')))];
 export const settings:StoreSettings={name:'Pizza 55',phone_whatsapp:'5522997720599',instagram:'pizza55br',address:'Cabo Frio, RJ • endereço exato a confirmar',open_time:'17:30',close_time:'23:30',preview:true,half_price_rule:'max'};
 export const categories=[{id:'combos',name:'Combos'},{id:'festival',name:'Festival'},{id:'grandes',name:'Grandes'},{id:'pequenas',name:'Pequenas'},{id:'mini',name:'Mini doces'},{id:'bebidas',name:'Bebidas'}];
-const p=(id:string,category_id:string,name:string,description:string,price:number,img='',extra:Partial<Product>={}):Product=>({id,category_id,name,description,price,promo_price:null,image_url:img?photo(img):'',badge:'',allow_half_and_half:false,needs_confirmation:false,available:true,...extra});
+const p=(id:string,category_id:string,name:string,description:string,price:number,img='',extra:Partial<Product>={}):Product=>({id,category_id,name,description,price,promo_price:null,image_url:'',badge:'',allow_half_and_half:false,needs_confirmation:false,available:true,...extra});
 export const products:Product[]=[
 p('combo','combos','Combo 55','Uma pizza grande de 8 fatias (sabores selecionados) + uma mini doce.',8200,'pizza-com-refrigerante',{promo_price:5500,badge:'Oferta especial'}),
 p('fome','combos','Tá com fome?','Pizza grande de 35 cm com borda de requeijão cremoso.',9900,'pizza-na-embalagem',{promo_price:6990,badge:'Borda recheada'}),
