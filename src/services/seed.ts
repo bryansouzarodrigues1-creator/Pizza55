@@ -1,6 +1,6 @@
 import type {Product,StoreSettings,DeliveryZone,CrustOption} from '../types/database';
 export const photo=(name:string)=>'/photos/'+name+'.jpg';
-export const gallery=['queijo-puxando','pizza-cebola','pizza-com-cobertura-cremosa','pizza-doce-chocolate','pizza-tomate-e-folhas','pizza-meio-a-meio','pizza-cremosa','pizza-vegetais','pizza-com-refrigerante','pizza-na-embalagem','preparo-e-queijo'];
+export const gallery=['queijo-puxando','pizza-cebola','pizza-com-cobertura-cremosa','pizza-doce-chocolate','pizza-tomate-e-folhas','pizza-meio-a-meio','pizza-cremosa','pizza-vegetais','pizza-com-refrigerante','pizza-na-embalagem','preparo-e-queijo','pizza-individuais-verdes','pizza-individual','pizza-borda-dourada'];
 export const settings:StoreSettings={name:'Pizza 55',phone_whatsapp:'5522997720599',instagram:'pizza55br',address:'Cabo Frio, RJ • endereço exato a confirmar',open_time:'17:30',close_time:'23:30',preview:true,half_price_rule:'max'};
 export const categories=[{id:'combos',name:'Combos'},{id:'festival',name:'Festival'},{id:'grandes',name:'Grandes'},{id:'pequenas',name:'Pequenas'},{id:'mini',name:'Mini doces'},{id:'bebidas',name:'Bebidas'}];
 const p=(id:string,category_id:string,name:string,description:string,price:number,img='',extra:Partial<Product>={}):Product=>({id,category_id,name,description,price,promo_price:null,image_url:img?photo(img):'',badge:'',allow_half_and_half:false,needs_confirmation:false,available:true,...extra});
