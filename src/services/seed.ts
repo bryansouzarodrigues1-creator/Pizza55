@@ -1,6 +1,6 @@
 import type {Product,StoreSettings,DeliveryZone,CrustOption} from '../types/database';
 import {localPhotos} from './photos.generated';
-import {brand} from './brand';
+
 export const photo=(name:string)=>localPhotos.includes(name)?'/photos/'+name+'.jpg':'';
 export const gallery=localPhotos;
 export const settings:StoreSettings={name:'Pizza 55',phone_whatsapp:'5522997720599',instagram:'pizza55br',address:'Cabo Frio, RJ • endereço exato a confirmar',open_time:'17:30',close_time:'23:30',preview:true,half_price_rule:'max'};
@@ -10,8 +10,8 @@ export const products:Product[]=[
 p('combo','combos','Combo 55','Uma pizza grande de 8 fatias (sabores selecionados) + uma mini doce.',8200,'pizza-com-refrigerante',{promo_price:5500,badge:'Oferta especial'}),
 p('fome','combos','Tá com fome?','Pizza grande de 35 cm com borda de requeijão cremoso.',9900,'pizza-na-embalagem',{promo_price:6990,badge:'Borda recheada'}),
 p('familia','combos','Combo Família','Consulte a composição com a pizzaria.',7990,'pizza-meio-a-meio'),
-p('marins','festival','A Lenda Marins','Massa de beterraba de longa fermentação, molho da casa, muçarela, ricota, parmesão, cream cheese, bacon de pernil, creme de goiaba e orégano.',6990,'',{badge:'Festival 2026',image_url:brand.marins}),
-p('cabo','festival','Cabofriense','Massa de longa fermentação com camarão, leite de coco, requeijão, tomate-cereja, pesto de hortelã e flor de sal.',6990,'',{badge:'Festival 2025',image_url:brand.cabofriense}),
+p('marins','festival','A Lenda Marins','Massa de beterraba de longa fermentação, molho da casa, muçarela, ricota, parmesão, cream cheese, bacon de pernil, creme de goiaba e orégano.',6990,'',{badge:'Festival 2026'}),
+p('cabo','festival','Cabofriense','Massa de longa fermentação com camarão, leite de coco, requeijão, tomate-cereja, pesto de hortelã e flor de sal.',6990,'',{badge:'Festival 2025'}),
 ...[['calabresa','Calabresa com requeijão','pizza-cebola'],['portuguesa','Portuguesa artesanal','pizza-vegetais'],['queijos','Quatro queijos','pizza-cremosa'],['frango','Frango com Catupiry','pizza-com-cobertura-cremosa'],['marguerita','Marguerita','pizza-tomate-e-folhas'],['bacon','Bacon crocante','pizza-meio-a-meio'],['banana','Banana com doce de leite',''],['chocolate','Chocolate com morango','pizza-doce-chocolate']].map(([id,n,img],i)=>p(id,'grandes',n,'35 cm / 8 fatias • sabor e preço demonstrativos.',i>5?4200:3990,img,{allow_half_and_half:true,needs_confirmation:true})),
 p('pequena','pequenas','Pizza pequena salgada','25 cm • 1 sabor a escolher.',2990,'pizza-cebola'),p('pequenad','pequenas','Pizza pequena doce','25 cm • consulte sabores.',4200,'pizza-doce-chocolate'),
 ...['Chocolate','Doce de leite','Romeu e Julieta'].map((n,i)=>p('mini'+i,'mini','Mini '+n,'Pizza doce individual; preço a confirmar.',1490,i===0?'pizza-doce-chocolate':'',{needs_confirmation:true})),
