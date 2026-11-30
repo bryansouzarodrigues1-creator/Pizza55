@@ -1,9 +1,9 @@
 # Pizza 55 — Cabo Frio
 
-Vitrine artesanal em React + TypeScript + Vite, com entrada animada, cardápio, montador, galeria de 11 fotos, checkout pelo WhatsApp e painel local demonstrativo.
+Vitrine artesanal em React + TypeScript + Vite, com entrada animada, cardápio, montador, galeria de 14 fotos, checkout pelo WhatsApp e painel local demonstrativo.
 
 ## Fotos
-Coloque as 11 imagens JPG da gravação em `public/photos/` com os nomes definidos em `src/services/seed.ts`. Alternativamente, envie o arquivo original `pizza55_fotos.zip` na raiz: `npm run build` importa automaticamente as imagens para a pasta pública. Para desenvolvimento local, execute `node scripts/photos.mjs` antes de `npm run dev`.
+Coloque as 14 imagens JPG da gravação em `public/photos/` com os nomes definidos em `src/services/seed.ts`. Alternativamente, envie o arquivo original `pizza55_fotos_completas.zip` na raiz: `npm run build` importa automaticamente as imagens para a pasta pública. Para desenvolvimento local, execute `node scripts/photos.mjs` antes de `npm run dev`.
 
 ## Netlify
 Importe este repositório, branch main. Build: npm run build. Publish: dist. A configuração já consta em netlify.toml.
