@@ -1,0 +1,6 @@
+export type Product={id:string;category_id:string;name:string;description:string;price:number;promo_price:number|null;image_url:string;badge:string;allow_half_and_half:boolean;needs_confirmation:boolean;available:boolean};
+export type StoreSettings={name:string;phone_whatsapp:string;instagram:string;address:string;open_time:string;close_time:string;preview:boolean;half_price_rule:'max'|'average'};
+export type DeliveryZone={id:string;neighborhood:string;fee:number|null};
+export type CrustOption={id:string;name:string;price:number;needs_confirmation:boolean};
+export type OrderItem={id:string;product_id:string;product_name:string;details:string;quantity:number;unit_price:number};
+export type Order={id:string;order_code:string;customer_name:string;customer_phone:string;service_type:string;neighborhood:string;address_line:string;address_number:string;address_reference:string;payment_method:string;change_for:string;notes:string;items:OrderItem[];subtotal:number;delivery_fee:number|null;total:number|null;status:'novo'|'preparando'|'entrega'|'concluido';created_at:string};
